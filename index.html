@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Privacy Policy – Swift Tutorial App</title>
+<style>
+  :root {
+    --cyan:   #00D9FF;
+    --green:  #00FF88;
+    --orange: #FF6B35;
+    --bg:     #0A0E1A;
+    --card:   #141828;
+    --card2:  #1A1F2E;
+    --text:   #E8EDF5;
+    --muted:  #A0A8B8;
+    --border: rgba(255,255,255,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    padding: 14px 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  nav .logo { font-size: 20px; }
+  nav h1 { font-size: 15px; font-weight: 700; color: var(--cyan); }
+  nav span { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 64px 24px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(0,217,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .shield-wrap {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 96px; height: 96px;
+    background: var(--card2);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(0,217,255,0.25);
+    font-size: 44px;
+    margin-bottom: 24px;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 30px rgba(0,217,255,0.2); }
+    50%      { box-shadow: 0 0 60px rgba(0,217,255,0.45); }
+  }
+  .hero h2 { font-size: clamp(26px,5vw,38px); font-weight: 800; margin-bottom: 8px; }
+  .hero .date { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 13px; color: var(--muted);
+  }
+  .pill .dot { color: var(--green); font-size: 15px; }
+
+  /* ─── PILLARS ─── */
+  .pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; max-width: 700px; margin: 32px auto 0; padding: 0 24px;
+  }
+  .pillar {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 12px;
+    text-align: center;
+  }
+  .pillar .p-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin: 0 auto 12px;
+  }
+  .pillar .p-title { font-size: 13px; font-weight: 700; }
+
+  /* ─── FLOW CARD ─── */
+  .section-wrap { max-width: 780px; margin: 36px auto 0; padding: 0 24px; }
+  .card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    margin-bottom: 14px;
+  }
+  .card-label {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 11px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0 0 18px; }
+
+  .flow-node { display: flex; align-items: flex-start; gap: 14px; padding: 4px 0; }
+  .flow-icon {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .flow-step { font-size: 10px; font-weight: 800; letter-spacing: 1px; font-family: monospace; }
+  .flow-title { font-size: 14px; font-weight: 700; }
+  .flow-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .flow-dots { display: flex; flex-direction: column; gap: 4px; padding: 6px 0 6px 21px; }
+  .flow-dots span {
+    display: block; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--border);
+  }
+  .flow-blocked {
+    display: flex; align-items: center; gap: 14px; padding: 4px 0;
+  }
+  .flow-x {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(255,59,48,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0; color: #FF3B30;
+  }
+  .flow-blocked .flow-title { color: #FF3B30; }
+
+  /* ─── ACCORDION ─── */
+  .accordion { display: flex; flex-direction: column; gap: 12px; }
+  details {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  summary {
+    display: flex; align-items: center; gap: 13px;
+    padding: 16px 20px; cursor: pointer; list-style: none;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .acc-icon {
+    width: 38px; height: 38px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .acc-title { font-size: 15px; font-weight: 700; flex: 1; }
+  .acc-chevron { color: var(--muted); font-size: 12px; transition: transform .25s; }
+  details[open] .acc-chevron { transform: rotate(180deg); }
+  .acc-body {
+    border-top: 1px solid var(--border);
+    padding: 16px 20px;
+    font-size: 13.5px; color: var(--muted);
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+
+  /* ─── BADGES ─── */
+  .badge-row { display: flex; flex-direction: column; gap: 0; }
+  .badge-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .badge-item:last-child { border-bottom: none; }
+  .badge-flag { font-size: 24px; width: 30px; text-align: center; }
+  .badge-name { font-size: 14px; font-weight: 800; }
+  .badge-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .badge-check { margin-left: auto; color: var(--green); font-size: 20px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 48px 24px 60px;
+    color: var(--muted); font-size: 13px;
+  }
+  footer .f-icon { font-size: 28px; margin-bottom: 12px; opacity: .5; }
+  footer .tagline { font-style: italic; margin-bottom: 10px; line-height: 1.7; }
+  footer .copy { font-size: 11px; opacity: .45; }
+
+  /* responsive */
+  @media(max-width:480px) {
+    .pillars { grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 16px; }
+    .pillar { padding: 16px 8px; }
+    .pillar .p-title { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">🔒</span>
+  <h1>Swift Tutorial App</h1>
+  <span>Privacy Policy</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="shield-wrap">🛡️</div>
+  <h2>Privacy Policy</h2>
+  <p class="date">Last Updated: January 31, 2026</p>
+  <div class="pill">
+    <span class="dot">✓</span>
+    Zero data collected &nbsp;·&nbsp; Fully offline &nbsp;·&nbsp; Open source
+  </div>
+</div>
+
+<!-- PILLARS -->
+<div class="pillars">
+  <div class="pillar">
+    <div class="p-icon" style="background:rgba(0,217,255,0.1);color:#00D9FF;">🚫👁️</div>
+    <div class="p-title" style="color:#00D9FF;">No Tracking</div>
+  </div>
+  <div class="pillar">
+    <div class="p-icon" style="background:rgba(0,255,136,0.1);color:#00FF88;">🚫👤</div>
+    <div class="p-title" style="color:#00FF88;">No Accounts</div>
+  </div>
+  <div class="pillar">
+    <div class="p-icon" style="background:rgba(255,107,53,0.1);color:#FF6B35;">🚫📢</div>
+    <div class="p-title" style="color:#FF6B35;">No Ads</div>
+  </div>
+</div>
+
+<!-- DATA FLOW -->
+<div class="section-wrap">
+  <div class="card">
+    <div class="card-label" style="color:#FF6B35;">↔ &nbsp;DATA FLOW</div>
+    <hr class="divider"/>
+
+    <div class="flow-node">
+      <div class="flow-icon" style="background:rgba(0,217,255,0.12);color:#00D9FF;">👆</div>
+      <div>
+        <div class="flow-step" style="color:#00D9FF;">01</div>
+        <div class="flow-title">You Use the App</div>
+        <div class="flow-detail">Browse lessons, change settings</div>
+      </div>
+    </div>
+
+    <div class="flow-dots"><span></span><span></span><span></span></div>
+
+    <div class="flow-node">
+      <div class="flow-icon" style="background:rgba(0,255,136,0.12);color:#00FF88;">📱</div>
+      <div>
+        <div class="flow-step" style="color:#00FF88;">02</div>
+        <div class="flow-title">Data Stays on Device</div>
+        <div class="flow-detail">Preferences saved in UserDefaults</div>
+      </div>
+    </div>
+
+    <div class="flow-dots"><span></span><span></span><span></span></div>
+
+    <div class="flow-node">
+      <div class="flow-icon" style="background:rgba(255,107,53,0.12);color:#FF6B35;">🚫🌐</div>
+      <div>
+        <div class="flow-step" style="color:#FF6B35;">03</div>
+        <div class="flow-title">Nothing Leaves Your Phone</div>
+        <div class="flow-detail">No network calls · No uploads</div>
+      </div>
+    </div>
+
+    <div class="flow-dots"><span></span><span></span><span></span></div>
+
+    <div class="flow-blocked">
+      <div class="flow-x">✕</div>
+      <div>
+        <div class="flow-title">External Servers</div>
+        <div class="flow-detail">Connection blocked — no path exists</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCORDION -->
+  <div class="accordion">
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(0,217,255,0.1);color:#00D9FF;">🔍</div>
+        <span class="acc-title">What Information We Collect</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">We do NOT collect any personal information from you. This includes your name, email, phone number, address, or any other identifying details.
+
+The only data that exists on your device are your local app preferences — theme choice and font size. These are stored using Apple's UserDefaults and never leave your phone or iPad.
+
+We have no servers, no database, and no backend system that receives any data from this app.</div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(0,217,255,0.1);color:#00D9FF;">⚙️</div>
+        <span class="acc-title">How We Use Your Data</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">Since we collect no personal data, there is nothing for us to "use." Your local preferences (dark/light mode, font size) are read only by the app itself to display your chosen settings.
+
+No data is processed, analyzed, sent to third parties, or used for any purpose other than running the app exactly the way you configured it.</div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(0,255,136,0.1);color:#00FF88;">🚫👥</div>
+        <span class="acc-title">Data Sharing &amp; Third Parties</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">We do not share any information with anyone — ever. There are zero third-party SDKs, analytics tools, advertising networks, or tracking libraries embedded in this app.
+
+No data is transmitted over the internet from this app. There are no API calls to external services. Everything runs fully offline on your device.</div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(0,255,136,0.1);color:#00FF88;">🚫👁️</div>
+        <span class="acc-title">Cookies &amp; Tracking</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">This is a native iOS app, not a web app, so cookies do not apply. We do not use any form of tracking — no cookies, no fingerprinting, no device identifiers, no IDFA, and no IDFVs are collected or stored.
+
+You will never see ads inside this app. We have no advertising integration of any kind.</div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(255,107,53,0.1);color:#FF6B35;">🔒</div>
+        <span class="acc-title">Security &amp; Data Protection</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">All app data is stored inside the app's sandboxed container on your device. This means no other app on your phone can access it.
+
+Apple's iOS security model protects your data at the OS level. Your preferences are encrypted on-device by default through iOS.
+
+Since no data leaves your device, there is no risk of a remote data breach affecting you through this app.</div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(255,107,53,0.1);color:#FF6B35;">🧒</div>
+        <span class="acc-title">Children's Privacy (COPPA)</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">This app is safe for users of all ages, including children under 13. Because we collect absolutely no personal information, we fully comply with COPPA (Children's Online Privacy Protection Act).
+
+Parents do not need to take any action. There is no way for a child — or anyone — to submit personal data through this app.</div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(255,107,53,0.1);color:#FF6B35;">✋</div>
+        <span class="acc-title">Your Rights &amp; Controls</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">You have full control over everything stored by this app:
+
+• Reset settings: Simply delete and reinstall the app.
+• Delete all data: Removing the app from your device permanently deletes everything.
+• No account to close: There is no account, so there is nothing to close or deactivate.
+
+Under GDPR, CCPA, and other regulations, you have rights over your data. Since we hold none, these rights are satisfied by default.</div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(0,217,255,0.1);color:#00D9FF;">📤</div>
+        <span class="acc-title">Changes To This Policy</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">If we ever update this Privacy Policy, the change will be visible in a future app update and reflected here with a new "Last Updated" date.
+
+Because our core commitment — collecting zero personal data — is fundamental to how this app is built, any future changes will not alter that principle.
+
+Continuing to use the app after an update means you accept the revised policy.</div>
+    </details>
+
+    <details>
+      <summary>
+        <div class="acc-icon" style="background:rgba(0,217,255,0.1);color:#00D9FF;">✉️</div>
+        <span class="acc-title">Contact &amp; Questions</span>
+        <span class="acc-chevron">▾</span>
+      </summary>
+      <div class="acc-body">Have questions about your privacy or this policy? We are open source — you can review every line of code yourself to verify our claims.
+
+If you still have concerns, reach out via the GitHub repository linked in the app's About section. We are happy to answer any questions transparently.</div>
+    </details>
+
+  </div>
+
+  <!-- COMPLIANCE BADGES -->
+  <div class="card" style="margin-top:14px;">
+    <div class="card-label" style="color:#00FF88;">✅ &nbsp;LEGAL COMPLIANCE</div>
+    <hr class="divider"/>
+    <div class="badge-row">
+      <div class="badge-item">
+        <span class="badge-flag">🇪🇺</span>
+        <div><div class="badge-name">GDPR</div><div class="badge-desc">General Data Protection Regulation — EU</div></div>
+        <span class="badge-check">✅</span>
+      </div>
+      <div class="badge-item">
+        <span class="badge-flag">🇺🇸</span>
+        <div><div class="badge-name">CCPA</div><div class="badge-desc">California Consumer Privacy Act — US</div></div>
+        <span class="badge-check">✅</span>
+      </div>
+      <div class="badge-item">
+        <span class="badge-flag">👶</span>
+        <div><div class="badge-name">COPPA</div><div class="badge-desc">Children's Online Privacy Protection Act</div></div>
+        <span class="badge-check">✅</span>
+      </div>
+      <div class="badge-item">
+        <span class="badge-flag">📱</span>
+        <div><div class="badge-name">Apple</div><div class="badge-desc">App Store Privacy Guidelines</div></div>
+        <span class="badge-check">✅</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-icon">🛡️</div>
+  <div class="tagline">Your privacy is not a feature —<br/>it is the foundation.</div>
+  <div class="copy">© 2026 Swift Tutorial App · All Rights Reserved</div>
+</footer>
+
+</body>
+</html>
